@@ -1,0 +1,47 @@
+# Redraws the pipeline header and the contribution skyline of the README from live data.
+# Actions are pinned by commit SHA; the comment shows the readable version.
+name: Live graphics
+
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  push:
+    branches: [main]
+    paths: ["scripts/**", ".github/workflows/live-graphics.yml"]
+  # Pull requests only prove that the graphics can be drawn, nothing is committed.
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-graphics-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    name: Render
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # commits the redrawn graphics
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # If a source is unreachable, this step fails and the last graphics stay in place.
+      - name: Draw graphics
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/render.py
+
+      - name: Commit changed graphics
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          git diff --quiet -- assets && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update live graphics" -- assets
+          git push
