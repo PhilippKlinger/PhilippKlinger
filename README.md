@@ -1,10 +1,10 @@
 <picture><source media="(max-width: 600px)" srcset="assets/header-mobile.svg"><img src="assets/header.svg" alt="Philipp Klinger, Software Engineer · Full-Stack &amp; DevSecOps. Delivery pipeline of my portfolio: code, tests and security, signed build, preview, production, monitoring." width="100%"></picture>
 
-I build applications and run them in production myself, including CI/CD, security checks and monitoring. The pipeline above shows real values of [my portfolio](https://philipp-klinger.com), updated daily.
+I develop, deploy and run applications myself, from CI/CD and security checks to monitoring. The pipeline above shows real data from [my portfolio](https://philipp-klinger.com) and is updated daily.
 
-I used to look after automotive test systems that international manufacturers use to validate their products. Today I develop software and build pipelines that test and secure applications before they go live.
+Previously, I serviced automotive test systems that international manufacturers use to validate their products. Today, I develop software and build pipelines that test and secure applications before they go live.
 
-I use AI as a tool with guardrails: I set the direction, and I review, test and secure what it produces.
+I use AI as a tool with guardrails: I set the direction, then review, test and secure the results.
 
 <p>
 <a href="https://philipp-klinger.com"><img src="assets/contact/portfolio.svg" alt="Portfolio (in German)" height="30"></a>
@@ -14,11 +14,11 @@ I use AI as a tool with guardrails: I set the direction, and I review, test and 
 
 ## Projects
 
-<a href="https://videoflix.philipp-klinger.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/videoflix-dark.svg"><img src="assets/projects/videoflix-light.svg" alt="An upload is converted to HLS in 480p, 720p and 1080p and plays as soon as 480p is ready." width="372" align="left"></picture></a>
+<a href="https://videoflix.philipp-klinger.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/videoflix-dark.svg"><img src="assets/projects/videoflix-light.svg" alt="An upload is converted to HLS in 480p, 720p and 1080p. Playback starts as soon as 480p is ready." width="372" align="left"></picture></a>
 
 **Videoflix**
 
-Full-stack streaming platform with Angular, Django REST Framework and PostgreSQL. A background worker (Redis/RQ) converts uploaded videos to HLS, and access is controlled through JWT authentication and roles.
+Full-stack streaming platform built with Angular, Django REST Framework and PostgreSQL. A background worker (Redis/RQ) converts uploads to HLS, and playback starts as soon as the 480p version is ready. JWT authentication and roles control access.
 
 <a href="https://status.philipp-klinger.com/status/videoflix"><img src="https://status.philipp-klinger.com/api/badge/1/uptime/720?label=uptime%2030%20days&labelSuffix=" alt="Videoflix uptime over 30 days"></a> <a href="https://github.com/PhilippKlinger/videoflix-backend/actions/workflows/ci.yml"><img src="https://github.com/PhilippKlinger/videoflix-backend/actions/workflows/ci.yml/badge.svg" alt="Videoflix backend CI status"></a>
 
@@ -30,7 +30,7 @@ Full-stack streaming platform with Angular, Django REST Framework and PostgreSQL
 
 **VPS platform with incident assistant**
 
-Production on a VPS with Docker Compose, Caddy and Uptime Kuma, configuration versioned in Git. If a service goes down, an incident assistant opens a GitHub issue and uses an LLM (Amazon Bedrock) to name the change that most likely caused it. It was right in 22 of 23 test cases.
+My production server runs on Docker Compose, Caddy and Uptime Kuma, with its configuration versioned in Git. When a service goes down, an incident assistant opens a GitHub issue and uses an LLM (Amazon Bedrock) to suggest which change caused it. In my evaluation, it was right in 22 of 23 cases.
 
 <a href="https://status.philipp-klinger.com/status/overview"><img src="https://status.philipp-klinger.com/api/badge/6/uptime/720?label=status%20page%20uptime%2030%20days&labelSuffix=" alt="Status page uptime over 30 days"></a> <a href="https://github.com/PhilippKlinger/vps-incident-assistant/actions/workflows/ci.yml"><img src="https://github.com/PhilippKlinger/vps-incident-assistant/actions/workflows/ci.yml/badge.svg" alt="Incident assistant CI status"></a>
 
@@ -38,11 +38,11 @@ Production on a VPS with Docker Compose, Caddy and Uptime Kuma, configuration ve
 
 <br clear="all">
 
-<a href="https://github.com/PhilippKlinger/buildorder"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/buildorder-dark.svg"><img src="assets/projects/buildorder-light.svg" alt="Example: a hook scans the staged changes of a git commit, finds a secret and blocks the commit." width="372" align="left"></picture></a>
+<a href="https://github.com/PhilippKlinger/buildorder"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/buildorder-dark.svg"><img src="assets/projects/buildorder-light.svg" alt="Example: a hook scans the staged changes of a commit, finds a secret and blocks the commit." width="372" align="left"></picture></a>
 
 **Buildorder**
 
-Open-source plugin for Claude Code, written in JavaScript (Node.js). A guided setup creates project rules for the AI agent, hooks check its commits, and new projects start with a CI pipeline that includes tests and security checks.
+Open-source plugin for Claude Code, written in JavaScript (Node.js). A guided setup creates project rules for the AI agent, hooks block its commits when they detect secrets, and new projects start with a CI pipeline that includes tests and security checks.
 
 <a href="https://github.com/PhilippKlinger/buildorder/actions/workflows/ci.yml"><img src="https://github.com/PhilippKlinger/buildorder/actions/workflows/ci.yml/badge.svg" alt="Buildorder CI status"></a>
 
@@ -54,11 +54,11 @@ Open-source plugin for Claude Code, written in JavaScript (Node.js). A guided se
 
 **Neuro Check-in**
 
-My own Android app for self-reflection on Google Play, built with React Native and TypeScript. Check-ins are stored offline in SQLite on the device and can be exported as PDF. Unit and E2E tests (Maestro) cover the main flows.
+Android app for self-reflection, built with React Native and TypeScript and available on Google Play. Check-ins are stored offline in SQLite on the device and can be exported as PDF. Unit and E2E tests (Maestro) cover the main flows.
 
 <a href="https://status.philipp-klinger.com/status/neuro-check-in"><img src="https://status.philipp-klinger.com/api/badge/4/uptime/720?label=website%20uptime%2030%20days&labelSuffix=" alt="Neuro Check-in website uptime over 30 days"></a>
 
-<a href="https://play.google.com/store/apps/details?id=com.philippklinger.neurocheckin">Google Play</a> · <a href="https://neurocheckin.de">Website</a> · source code is private
+<a href="https://play.google.com/store/apps/details?id=com.philippklinger.neurocheckin">Google Play</a> · <a href="https://neurocheckin.de">Website</a> · Private source code
 
 <br clear="all">
 
